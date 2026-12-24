@@ -57,8 +57,8 @@
             <span class="ready-counter" id="ready-counter">0 FAHRZEUGE</span>
           </div>
           <div class="vehicle-mode-tabs" role="group" aria-label="Fahrzeugart">
-            <button type="button" class="mode-tab active" data-mode="bus"><span class="mode-symbol">B</span><span>BUS</span><small id="bus-count">0</small></button>
-            <button type="button" class="mode-tab" data-mode="tram"><span class="mode-symbol">T</span><span>STRASSENBAHN</span><small id="tram-count">0</small></button>
+            <button type="button" class="mode-tab active" data-mode="bus" aria-pressed="true"><span class="mode-symbol">B</span><span>BUS</span><small id="bus-count">0</small></button>
+            <button type="button" class="mode-tab" data-mode="tram" aria-pressed="false"><span class="mode-symbol">T</span><span>STRASSENBAHN</span><small id="tram-count">0</small></button>
           </div>
           <div id="vehicle-load-status" class="vehicle-load-status">Fahrzeuge werden geladen …</div>
           <div id="vehicle-list" class="vehicle-list" aria-live="polite"></div>
@@ -76,12 +76,31 @@
     <main id="driver-workspace" class="driver-workspace" hidden>
       <div class="workspace-topline"><span>FAHRERARBEITSPLATZ</span><span class="workspace-state"><i></i> FAHRZEUG ANGEMELDET</span></div>
       <div class="workspace-vehicle" id="workspace-vehicle"></div>
-      <section class="workspace-next">
-        <span class="intro-kicker"><span class="kicker-line"></span> NÄCHSTER SCHRITT</span>
-        <h2>Umlauf und Fahrt auswählen</h2>
-        <p>Das Fahrzeug ist übernommen. Im nächsten Entwicklungsschritt wird hier die Fahrtauswahl mit den in AVG Manager zugeordneten Linien und Umläufen eingebunden.</p>
-        <button type="button" id="change-vehicle" class="secondary-button">FAHRZEUG WECHSELN</button>
+
+      <section class="trip-selection-panel" id="trip-selection-panel">
+        <div class="trip-panel-heading">
+          <div><span class="intro-kicker"><span class="kicker-line"></span> DIENSTPLAN</span><h2>Umlauf und Fahrtauswahl</h2><p>Die Fahrten werden anhand der Fahrzeugzuordnung und des gewählten Betriebstages aus AVG Manager geladen.</p></div>
+          <div class="service-day-indicator" id="service-day-indicator">BETRIEBSTAG</div>
+        </div>
+        <div class="trip-date-row">
+          <label for="operating-date">BETRIEBSTAG</label>
+          <input type="date" id="operating-date" value="2027-01-04">
+          <span id="service-day-label">Werktagsfahrplan</span>
+        </div>
+        <div id="duty-summary" class="duty-summary">Dienst- und Umlaufdaten werden geladen …</div>
+        <div class="trip-list-heading"><strong>FAHRTEN IM FAHRZEUGUMLAUF</strong><span id="trip-count">0 FAHRTEN</span></div>
+        <div id="trip-list" class="trip-list" aria-live="polite"><div class="vehicle-empty">Fahrten werden geladen …</div></div>
+        <div id="selected-trip-summary" class="selected-trip-summary" hidden></div>
+        <p id="trip-feedback" class="form-message" role="status" aria-live="polite"></p>
+        <button type="button" id="start-trip" class="login-button" disabled><span>GEWÄHLTE FAHRT STARTEN</span><b>→</b></button>
       </section>
+
+      <section id="active-trip-panel" class="active-trip-panel" hidden>
+        <div class="active-trip-label"><span class="active-pulse"></span> FAHRT AKTIV</div>
+        <div id="active-trip-content"></div>
+        <button type="button" id="finish-trip" class="secondary-button">FAHRT BEENDEN</button>
+      </section>
+      <button type="button" id="change-vehicle" class="secondary-button">FAHRZEUG WECHSELN</button>
     </main>
 
     <footer class="bottom-bar"><span>© AVG – AMMERLÄNDER VERKEHRSGESELLSCHAFT</span><span>AVG DRIVE <b>·</b> ONBOARD SYSTEM</span></footer>
