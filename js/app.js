@@ -26,7 +26,7 @@
   });
 
   pinInput?.addEventListener("input", () => {
-    pinInput.value = pinInput.value.replace(/\\D/g, "").slice(0, 4);
+    pinInput.value = pinInput.value.replace(/[^0-9]/g, "").slice(0, 4);
     message.textContent = "";
     message.className = "form-message";
   });
