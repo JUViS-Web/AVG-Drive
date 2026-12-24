@@ -76,20 +76,31 @@
       return;
     }
     loginButton.disabled = true;
-    loginButton.querySelector("span").textContent = "AVG-DATENBANK WIRD GEÖFFNET …";
-    const ready = await window.avgDatabaseReady;
-    if (!ready || !window.avgOperatorId) {
+    loginButton.querySelector("span").textContent = "VERBINDUNG WIRD HERGESTELLT …";
+    try {
+      if (!window.avgDatabaseReady || typeof window.avgDatabaseReady.then !== "function") {
+        throw new Error("Die Datenbankinitialisierung wurde nicht gestartet. Bitte Seite neu laden.");
+      }
+      const ready = await Promise.race([
+        window.avgDatabaseReady,
+        new Promise((_, reject) => window.setTimeout(() => reject(new Error("Zeitüberschreitung beim Verbindungsaufbau.")), 15000))
+      ]);
+      if (!ready || !window.avgOperatorId || !window.avgSupabase) {
+        throw new Error(window.avgDatabaseError || "Die Verbindung zur AVG-Datenbank konnte nicht hergestellt werden.");
+      }
+      state.operatorId = window.avgOperatorId;
+      $("login-title").textContent = "PIN bestätigt";
+      $("login-subtitle").textContent = "Bitte wählen Sie jetzt Ihr Fahrzeug.";
+      form.hidden = true;
+      $("vehicle-selection").hidden = false;
+      loginButton.disabled = false;
+      await loadVehicles();
+    } catch (error) {
+      console.error("AVG Drive login:", error);
       loginButton.disabled = false;
       loginButton.querySelector("span").textContent = "ERNEUT VERBINDEN";
-      setFeedback("form-message", "Die Verbindung zur AVG-Datenbank ist nicht verfügbar. Bitte später erneut versuchen.");
-      return;
+      setFeedback("form-message", "Anmeldung nicht möglich: " + error.message);
     }
-    state.operatorId = window.avgOperatorId;
-    $("login-title").textContent = "PIN bestätigt";
-    $("login-subtitle").textContent = "Bitte wählen Sie jetzt Ihr Fahrzeug.";
-    form.hidden = true;
-    $("vehicle-selection").hidden = false;
-    await loadVehicles();
   });
 
   async function loadVehicles() {
