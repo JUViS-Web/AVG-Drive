@@ -12,12 +12,13 @@
 
   if (!window.AVG_SUPABASE_CONFIG || !window.supabase?.createClient) {
     setStatus("Supabase konnte nicht geladen werden.");
+    window.avgDatabaseReady = Promise.resolve(false);
     return;
   }
 
   const { url, publishableKey } = window.AVG_SUPABASE_CONFIG;
   window.avgSupabase = window.supabase.createClient(url, publishableKey, {
-    auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true }
+    auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false }
   });
 
   window.avgDatabaseReady = (async () => {
@@ -29,6 +30,7 @@
         .single();
       if (error) throw error;
       if (!data) throw new Error("AVG-Unternehmensdatensatz fehlt.");
+      window.avgOperatorId = data.id;
       setStatus("Verbindung zur AVG-Datenbank hergestellt.", true);
       return true;
     } catch (error) {
