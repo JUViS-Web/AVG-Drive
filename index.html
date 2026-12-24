@@ -23,7 +23,7 @@
       </div>
     </header>
 
-    <main class="login-layout">
+    <main class="login-layout" id="login-layout">
       <section class="intro-panel">
         <div class="intro-kicker"><span class="kicker-line"></span> AMMERLÄNDER VERKEHRSGESELLSCHAFT</div>
         <h1>Ihr Arbeitsplatz.<br><em>Ihre Fahrt.</em></h1>
@@ -41,7 +41,7 @@
         <div class="login-heading">
           <div class="login-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 25 15.8 5 27 25h-5.2l-6-11.2L9.8 25Z" fill="currentColor"/><path d="M12 21h8" stroke="#f36a35" stroke-width="3"/></svg></div>
           <h2 id="login-title">Anmelden</h2>
-          <p>Bitte vierstelligen AVG-Simulations-PIN eingeben.</p>
+          <p id="login-subtitle">Bitte vierstelligen AVG-Simulations-PIN eingeben.</p>
         </div>
         <form id="login-form" autocomplete="off">
           <label for="pin">SIMULATIONS-PIN</label>
@@ -50,11 +50,40 @@
           <button class="login-button" id="login-button" type="submit"><span>FAHRERANMELDUNG STARTEN</span><b>→</b></button>
           <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
         </form>
+
+        <section id="vehicle-selection" class="vehicle-selection" hidden aria-labelledby="vehicle-title">
+          <div class="vehicle-selection-head">
+            <div><h3 id="vehicle-title">Fahrzeug auswählen</h3><p>Wählen Sie die Fahrzeugart Ihres heutigen Dienstes.</p></div>
+            <span class="ready-counter" id="ready-counter">0 FAHRZEUGE</span>
+          </div>
+          <div class="vehicle-mode-tabs" role="group" aria-label="Fahrzeugart">
+            <button type="button" class="mode-tab active" data-mode="bus"><span class="mode-symbol">B</span><span>BUS</span><small id="bus-count">0</small></button>
+            <button type="button" class="mode-tab" data-mode="tram"><span class="mode-symbol">T</span><span>STRASSENBAHN</span><small id="tram-count">0</small></button>
+          </div>
+          <div id="vehicle-load-status" class="vehicle-load-status">Fahrzeuge werden geladen …</div>
+          <div id="vehicle-list" class="vehicle-list" aria-live="polite"></div>
+          <div id="selected-vehicle-summary" class="selected-vehicle-summary" hidden></div>
+          <p id="vehicle-feedback" class="form-message" role="status" aria-live="polite"></p>
+          <button type="button" id="confirm-vehicle" class="login-button" disabled><span>FAHRZEUG ÜBERNEHMEN</span><b>→</b></button>
+        </section>
+
         <div class="login-divider"><span></span><small>AVG BETRIEBSSYSTEM</small><span></span></div>
         <div class="db-status"><span class="status-dot" id="db-dot"></span><span id="db-label">Datenbankverbindung wird hergestellt …</span></div>
         <div class="legal-note">Simulationszugang für den AVG-Fahrbetrieb.</div>
       </section>
     </main>
+
+    <main id="driver-workspace" class="driver-workspace" hidden>
+      <div class="workspace-topline"><span>FAHRERARBEITSPLATZ</span><span class="workspace-state"><i></i> FAHRZEUG ANGEMELDET</span></div>
+      <div class="workspace-vehicle" id="workspace-vehicle"></div>
+      <section class="workspace-next">
+        <span class="intro-kicker"><span class="kicker-line"></span> NÄCHSTER SCHRITT</span>
+        <h2>Umlauf und Fahrt auswählen</h2>
+        <p>Das Fahrzeug ist übernommen. Im nächsten Entwicklungsschritt wird hier die Fahrtauswahl mit den in AVG Manager zugeordneten Linien und Umläufen eingebunden.</p>
+        <button type="button" id="change-vehicle" class="secondary-button">FAHRZEUG WECHSELN</button>
+      </section>
+    </main>
+
     <footer class="bottom-bar"><span>© AVG – AMMERLÄNDER VERKEHRSGESELLSCHAFT</span><span>AVG DRIVE <b>·</b> ONBOARD SYSTEM</span></footer>
   </div>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
