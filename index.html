@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111820">
+  <meta name="description" content="AVG Drive – Fahrer-Onboardcomputer für Bus und Straßenbahn.">
+  <title>AVG Drive</title>
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./assets/avg-drive.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <div class="device-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-symbol" aria-hidden="true"><span>A</span><i></i></div>
+        <div class="brand-text"><strong>AVG <b>DRIVE</b></strong><small>FAHRER-ONBOARDCOMPUTER</small></div>
+      </div>
+      <div class="topbar-right">
+        <span class="connection"><i></i><span id="connection-label">VERBINDUNG WIRD GEPRÜFT</span></span>
+        <span class="top-clock" id="top-clock">--:--:--</span>
+      </div>
+    </header>
+
+    <main class="login-layout">
+      <section class="intro-panel">
+        <div class="intro-kicker"><span class="kicker-line"></span> AMMERLÄNDER VERKEHRSGESELLSCHAFT</div>
+        <h1>Ihr Arbeitsplatz.<br><em>Ihre Fahrt.</em></h1>
+        <p class="intro-copy">Digitaler Fahrerarbeitsplatz für den Linienbetrieb der AVG. Melden Sie sich mit Ihrem AVG-Konto an, um den Bordrechner zu starten.</p>
+        <div class="feature-list">
+          <div class="feature"><span class="feature-icon">01</span><div><strong>Fahrbetrieb</strong><small>Linien, Fahrten und Umläufe</small></div></div>
+          <div class="feature"><span class="feature-icon">02</span><div><strong>Fahrgastinformation</strong><small>Haltestellen, Ansagen und Zielanzeigen</small></div></div>
+          <div class="feature"><span class="feature-icon">03</span><div><strong>Leitstellenkontakt</strong><small>Meldungen und betriebliche Kommunikation</small></div></div>
+        </div>
+        <div class="system-footer"><span class="pulse"></span> AVG DRIVE SYSTEM <b>·</b> BORDRECHNER</div>
+      </section>
+
+      <section class="login-panel" aria-labelledby="login-title">
+        <div class="panel-topline"><span>FAHRERANMELDUNG</span><span class="panel-version">SYSTEM 1.0</span></div>
+        <div class="login-heading">
+          <div class="login-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 25 15.8 5 27 25h-5.2l-6-11.2L9.8 25Z" fill="currentColor"/><path d="M12 21h8" stroke="#f36a35" stroke-width="3"/></svg></div>
+          <h2 id="login-title">Anmelden</h2>
+          <p>Bitte AVG-Zugangsdaten eingeben.</p>
+        </div>
+        <form id="login-form" autocomplete="on">
+          <label for="email">E-Mail-Adresse</label>
+          <div class="input-wrap"><span class="input-symbol">✉</span><input id="email" name="email" type="email" autocomplete="username" placeholder="fahrer@avg.de" required></div>
+          <label for="password">Passwort</label>
+          <div class="input-wrap"><span class="input-symbol">▣</span><input id="password" name="password" type="password" autocomplete="current-password" placeholder="Passwort eingeben" required><button class="password-toggle" id="toggle-password" type="button" aria-label="Passwort anzeigen">ANZEIGEN</button></div>
+          <div class="form-options"><label class="remember"><input id="remember" type="checkbox" checked><span></span> Angemeldet bleiben</label><span class="secure-label">GESICHERTE ANMELDUNG</span></div>
+          <button class="login-button" id="login-button" type="submit"><span>AM SYSTEM ANMELDEN</span><b>→</b></button>
+          <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
+        </form>
+        <div class="login-divider"><span></span><small>AVG BETRIEBSSYSTEM</small><span></span></div>
+        <div class="db-status"><span class="status-dot" id="db-dot"></span><span id="db-label">Datenbankverbindung wird hergestellt …</span></div>
+        <div class="legal-note">Zugang ausschließlich für berechtigte AVG-Mitarbeitende.</div>
+      </section>
+    </main>
+    <footer class="bottom-bar"><span>© AVG – AMMERLÄNDER VERKEHRSGESELLSCHAFT</span><span>AVG DRIVE <b>·</b> ONBOARD SYSTEM</span></footer>
+  </div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="./js/config.js"></script>
+  <script src="./js/supabase-client.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
