@@ -14,24 +14,32 @@
   const loadSdk = () => new Promise((resolve, reject) => {
     if (window.supabase?.createClient) return resolve();
     const sources = [
-      "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2",
-      "https://unpkg.com/@supabase/supabase-js@2"
+      "https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js",
+      "https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js"
     ];
     let index = 0;
+    let settled = false;
+    let timer;
+    const finish = (error) => {
+      if (settled) return;
+      settled = true;
+      window.clearTimeout(timer);
+      error ? reject(error) : resolve();
+    };
     const tryNext = () => {
-      if (window.supabase?.createClient) return resolve();
-      if (index >= sources.length) return reject(new Error("Supabase-Bibliothek konnte von keinem CDN geladen werden."));
+      if (window.supabase?.createClient) return finish();
+      if (index >= sources.length) return finish(new Error("Supabase-Bibliothek konnte nicht geladen werden. Bitte Internetverbindung oder CDN-Zugriff prüfen."));
       const script = document.createElement("script");
       script.src = sources[index++];
       script.async = true;
       script.onload = () => window.supabase?.createClient
-        ? resolve()
+        ? finish()
         : tryNext();
-      script.onerror = tryNext;
+      script.onerror = () => tryNext();
       document.head.appendChild(script);
     };
+    timer = window.setTimeout(() => finish(new Error("Zeitüberschreitung beim Laden der Supabase-Bibliothek.")), 20000);
     tryNext();
-    window.setTimeout(() => reject(new Error("Zeitüberschreitung beim Laden der Supabase-Bibliothek.")), 15000);
   });
 
   window.avgDatabaseReady = (async () => {
@@ -50,7 +58,7 @@
       setStatus("Verbindung zur AVG-Datenbank wird geprüft …");
       const check = await Promise.race([
         window.avgSupabase.from("avg_operators").select("id,short_name").eq("slug", "avg").maybeSingle(),
-        new Promise((_, reject) => window.setTimeout(() => reject(new Error("Die Datenbank antwortet nicht rechtzeitig.")), 12000))
+        new Promise((_, reject) => window.setTimeout(() => reject(new Error("Die Datenbank antwortet nicht rechtzeitig.")), 15000))
       ]);
       if (check.error) throw check.error;
       if (!check.data?.id) throw new Error("Der AVG-Unternehmensdatensatz wurde nicht gefunden.");
