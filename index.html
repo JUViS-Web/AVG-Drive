@@ -27,7 +27,7 @@
       <section class="intro-panel">
         <div class="intro-kicker"><span class="kicker-line"></span> AMMERLÄNDER VERKEHRSGESELLSCHAFT</div>
         <h1>Ihr Arbeitsplatz.<br><em>Ihre Fahrt.</em></h1>
-        <p class="intro-copy">Digitaler Fahrerarbeitsplatz für den Linienbetrieb der AVG. Melden Sie sich mit Ihrem AVG-Konto an, um den Bordrechner zu starten.</p>
+        <p class="intro-copy">Digitaler Fahrerarbeitsplatz für den Linienbetrieb der AVG. Geben Sie den gemeinsamen Simulations-PIN ein, um den Bordrechner zu starten.</p>
         <div class="feature-list">
           <div class="feature"><span class="feature-icon">01</span><div><strong>Fahrbetrieb</strong><small>Linien, Fahrten und Umläufe</small></div></div>
           <div class="feature"><span class="feature-icon">02</span><div><strong>Fahrgastinformation</strong><small>Haltestellen, Ansagen und Zielanzeigen</small></div></div>
@@ -41,20 +41,18 @@
         <div class="login-heading">
           <div class="login-mark"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M5 25 15.8 5 27 25h-5.2l-6-11.2L9.8 25Z" fill="currentColor"/><path d="M12 21h8" stroke="#f36a35" stroke-width="3"/></svg></div>
           <h2 id="login-title">Anmelden</h2>
-          <p>Bitte AVG-Zugangsdaten eingeben.</p>
+          <p>Bitte vierstelligen AVG-Simulations-PIN eingeben.</p>
         </div>
-        <form id="login-form" autocomplete="on">
-          <label for="email">E-Mail-Adresse</label>
-          <div class="input-wrap"><span class="input-symbol">✉</span><input id="email" name="email" type="email" autocomplete="username" placeholder="fahrer@avg.de" required></div>
-          <label for="password">Passwort</label>
-          <div class="input-wrap"><span class="input-symbol">▣</span><input id="password" name="password" type="password" autocomplete="current-password" placeholder="Passwort eingeben" required><button class="password-toggle" id="toggle-password" type="button" aria-label="Passwort anzeigen">ANZEIGEN</button></div>
-          <div class="form-options"><label class="remember"><input id="remember" type="checkbox" checked><span></span> Angemeldet bleiben</label><span class="secure-label">GESICHERTE ANMELDUNG</span></div>
-          <button class="login-button" id="login-button" type="submit"><span>AM SYSTEM ANMELDEN</span><b>→</b></button>
+        <form id="login-form" autocomplete="off">
+          <label for="pin">SIMULATIONS-PIN</label>
+          <div class="input-wrap pin-wrap"><span class="input-symbol">▣</span><input id="pin" name="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="4" minlength="4" autocomplete="one-time-code" placeholder="••••" aria-label="Vierstelliger Simulations-PIN" required><button class="password-toggle" id="toggle-pin" type="button" aria-label="PIN anzeigen">ANZEIGEN</button></div>
+          <div class="form-options"><span class="secure-label">AVG DRIVE · SIMULATIONSMODUS</span><span class="secure-label">4 STELLEN</span></div>
+          <button class="login-button" id="login-button" type="submit"><span>FAHRERANMELDUNG STARTEN</span><b>→</b></button>
           <p class="form-message" id="form-message" role="status" aria-live="polite"></p>
         </form>
         <div class="login-divider"><span></span><small>AVG BETRIEBSSYSTEM</small><span></span></div>
         <div class="db-status"><span class="status-dot" id="db-dot"></span><span id="db-label">Datenbankverbindung wird hergestellt …</span></div>
-        <div class="legal-note">Zugang ausschließlich für berechtigte AVG-Mitarbeitende.</div>
+        <div class="legal-note">Simulationszugang für den AVG-Fahrbetrieb.</div>
       </section>
     </main>
     <footer class="bottom-bar"><span>© AVG – AMMERLÄNDER VERKEHRSGESELLSCHAFT</span><span>AVG DRIVE <b>·</b> ONBOARD SYSTEM</span></footer>
