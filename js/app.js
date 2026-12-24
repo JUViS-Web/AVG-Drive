@@ -1,10 +1,12 @@
 (() => {
+  // Shared demonstration PIN for the AVG Drive simulation.
+  // This is an application-entry convenience, not production-grade authentication.
+  const SIMULATION_PIN = "1803";
   const form = document.getElementById("login-form");
-  const emailInput = document.getElementById("email");
-  const passwordInput = document.getElementById("password");
+  const pinInput = document.getElementById("pin");
   const button = document.getElementById("login-button");
   const message = document.getElementById("form-message");
-  const toggle = document.getElementById("toggle-password");
+  const toggle = document.getElementById("toggle-pin");
   const clock = document.getElementById("top-clock");
 
   const updateClock = () => {
@@ -16,10 +18,17 @@
   window.setInterval(updateClock, 1000);
 
   toggle?.addEventListener("click", () => {
-    const visible = passwordInput.type === "text";
-    passwordInput.type = visible ? "password" : "text";
+    const visible = pinInput.type === "text";
+    pinInput.type = visible ? "password" : "text";
     toggle.textContent = visible ? "ANZEIGEN" : "VERBERGEN";
-    toggle.setAttribute("aria-label", visible ? "Passwort anzeigen" : "Passwort verbergen");
+    toggle.setAttribute("aria-label", visible ? "PIN anzeigen" : "PIN verbergen");
+    pinInput.focus();
+  });
+
+  pinInput?.addEventListener("input", () => {
+    pinInput.value = pinInput.value.replace(/\\D/g, "").slice(0, 4);
+    message.textContent = "";
+    message.className = "form-message";
   });
 
   const showMessage = (text, type = "") => {
@@ -27,53 +36,33 @@
     message.className = "form-message" + (type ? " " + type : "");
   };
 
-  form?.addEventListener("submit", async event => {
+  form?.addEventListener("submit", event => {
     event.preventDefault();
     showMessage("");
 
-    if (!window.avgSupabase) {
-      showMessage("Keine Verbindung zur AVG-Datenbank. Bitte später erneut versuchen.");
-      return;
-    }
-
-    const email = emailInput.value.trim();
-    const password = passwordInput.value;
-    if (!email || !password) {
-      showMessage("Bitte E-Mail-Adresse und Passwort eingeben.");
+    if (pinInput.value.length !== 4) {
+      showMessage("Bitte den vierstelligen PIN eingeben.");
+      pinInput.focus();
       return;
     }
 
     button.disabled = true;
-    button.querySelector("span").textContent = "ANMELDUNG LÄUFT …";
+    button.querySelector("span").textContent = "PIN WIRD GEPRÜFT …";
 
-    try {
-      const { data, error } = await window.avgSupabase.auth.signInWithPassword({ email, password });
-      if (error) throw error;
-      if (!data?.user) throw new Error("Die Anmeldung konnte nicht bestätigt werden.");
-
-      showMessage("Anmeldung erfolgreich. Fahrerarbeitsplatz wird vorbereitet.", "success");
-      button.querySelector("span").textContent = "ANGEMELDET";
-      // The authenticated session is shared with AVG Manager through the AVG Supabase project.
-      // Driver profile, vehicle assignment and permission checks will be connected in the next stage.
-      form.querySelectorAll("input,button").forEach(element => { element.disabled = true; });
-      const heading = document.querySelector(".login-heading p");
-      if (heading) heading.textContent = "Angemeldet als " + (data.user.email || "AVG-Konto");
-      const loginTitle = document.getElementById("login-title");
-      if (loginTitle) loginTitle.textContent = "Anmeldung bestätigt";
-    } catch (error) {
-      console.error("AVG Drive login:", error);
-      const text = error?.message || "Unbekannter Anmeldefehler.";
-      showMessage(text.includes("Invalid login credentials")
-        ? "E-Mail-Adresse oder Passwort ist nicht korrekt."
-        : "Anmeldung fehlgeschlagen: " + text);
+    if (pinInput.value !== SIMULATION_PIN) {
+      showMessage("Der eingegebene PIN ist nicht korrekt.");
+      pinInput.value = "";
+      pinInput.focus();
       button.disabled = false;
-      button.querySelector("span").textContent = "AM SYSTEM ANMELDEN";
+      button.querySelector("span").textContent = "FAHRERANMELDUNG STARTEN";
+      return;
     }
-  });
 
-  if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
-    window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js").catch(error => {
-      console.warn("Service Worker konnte nicht registriert werden:", error);
-    }));
-  }
+    sessionStorage.setItem("avgDrivePinAccepted", "true");
+    showMessage("PIN korrekt. Fahrerarbeitsplatz wird vorbereitet.", "success");
+    button.querySelector("span").textContent = "PIN BESTÄTIGT";
+    document.getElementById("login-title").textContent = "Anmeldung bestätigt";
+    document.querySelector(".login-heading p").textContent = "Der Simulationszugang wurde freigegeben.";
+    form.querySelectorAll("input,button").forEach(element => { element.disabled = true; });
+  });
 })();
