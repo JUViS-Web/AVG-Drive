@@ -1,0 +1,20 @@
+{
+  "name": "AVG Drive – Fahrer-Onboardcomputer",
+  "short_name": "AVG Drive",
+  "description": "Digitaler Fahrerarbeitsplatz der Ammerländer Verkehrsgesellschaft.",
+  "lang": "de",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#111820",
+  "theme_color": "#111820",
+  "icons": [
+    {
+      "src": "./assets/avg-drive.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
